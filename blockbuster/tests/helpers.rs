@@ -6,7 +6,7 @@ use blockbuster::{
 };
 use borsh::ser::BorshSerialize;
 use flatbuffers::{FlatBufferBuilder, WIPOffset};
-use mpl_bubblegum::LeafSchemaEvent;
+use tpl_bubblegum::LeafSchemaEvent;
 use plerkle_serialization::{
     root_as_account_info, root_as_compiled_instruction,
     serializer::seralize_encoded_transaction_with_status, AccountInfo, AccountInfoArgs,
@@ -14,9 +14,9 @@ use plerkle_serialization::{
     InnerInstructionsBuilder, Pubkey as FBPubkey, TransactionInfo, TransactionInfoBuilder,
 };
 use rand::Rng;
-use solana_geyser_plugin_interface::geyser_plugin_interface::ReplicaAccountInfo;
-use solana_sdk::{instruction::CompiledInstruction, pubkey::Pubkey};
-use solana_transaction_status::{
+use trezoa_geyser_plugin_interface::geyser_plugin_interface::ReplicaAccountInfo;
+use trezoa_sdk::{instruction::CompiledInstruction, pubkey::Pubkey};
+use trezoa_transaction_status::{
     EncodedConfirmedTransactionWithStatusMeta, InnerInstruction, InnerInstructions,
 };
 use spl_account_compression::events::{
@@ -316,7 +316,7 @@ pub fn build_bubblegum_bundle<'a>(
 
     // `Box::leak` is ok for tests
     InstructionBundle {
-        program: mpl_bubblegum::ID,
+        program: tpl_bubblegum::ID,
         inner_ix: Some(Box::leak(Box::new(inner_ix))),
         keys: accounts,
         instruction: Some(Box::leak(Box::new(outer_ix))),

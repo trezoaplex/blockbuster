@@ -6,4 +6,4 @@ pub enum Program {
     },
 }
 
-impl ProgramParser for Program {}
+itpl ProgramParser for Program {}

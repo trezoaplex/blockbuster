@@ -1,12 +1,12 @@
 use bytemuck::Zeroable;
 use serde::{Deserialize, Serialize};
-use solana_zk_token_sdk::zk_token_elgamal::pod::{AeCiphertext, ElGamalCiphertext, ElGamalPubkey};
+use trezoa_zk_token_sdk::zk_token_elgamal::pod::{AeCiphertext, ElGamalCiphertext, ElGamalPubkey};
 use spl_pod::{
     optional_keys::{OptionalNonZeroElGamalPubkey, OptionalNonZeroPubkey},
     primitives::{PodBool, PodI64, PodU16, PodU32, PodU64},
 };
 
-use spl_token_2022::extension::{
+use tpl_token_2022::extension::{
     confidential_transfer::{ConfidentialTransferAccount, ConfidentialTransferMint},
     confidential_transfer_fee::{ConfidentialTransferFeeAmount, ConfidentialTransferFeeConfig},
     cpi_guard::CpiGuard,
@@ -22,8 +22,8 @@ use spl_token_2022::extension::{
     transfer_hook::TransferHook,
 };
 
-use spl_token_group_interface::state::{TokenGroup, TokenGroupMember};
-use spl_token_metadata_interface::state::TokenMetadata;
+use tpl_token_group_interface::state::{TokenGroup, TokenGroupMember};
+use tpl_token_metadata_interface::state::TokenMetadata;
 
 type PodAccountState = u8;
 pub type UnixTimestamp = PodI64;
@@ -34,7 +34,7 @@ pub type UnixTimestamp = PodI64;
 /// - We currently store them in DB as JSONB.
 /// - `Pubkey` serializes to an u8 vector, unlike sth like `OptionalNonZeroElGamalPubkey` which serializes to a string.
 ///    So `Pubkey` is stored as a u8 vector in the DB.
-/// - `Pubkey` doesn't implement something like `schemars::JsonSchema` so we can't convert them back to the rust struct either.
+/// - `Pubkey` doesn't itplement something like `schemars::JsonSchema` so we can't convert them back to the rust struct either.
 type PublicKeyString = String;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Zeroable, Serialize, Deserialize)]
@@ -187,7 +187,7 @@ pub struct ShadowMetadata {
     pub additional_metadata: Vec<(String, String)>,
 }
 
-impl From<CpiGuard> for ShadowCpiGuard {
+itpl From<CpiGuard> for ShadowCpiGuard {
     fn from(original: CpiGuard) -> Self {
         ShadowCpiGuard {
             lock_cpi: original.lock_cpi,
@@ -195,7 +195,7 @@ impl From<CpiGuard> for ShadowCpiGuard {
     }
 }
 
-impl From<DefaultAccountState> for ShadowDefaultAccountState {
+itpl From<DefaultAccountState> for ShadowDefaultAccountState {
     fn from(original: DefaultAccountState) -> Self {
         ShadowDefaultAccountState {
             state: original.state,
@@ -203,7 +203,7 @@ impl From<DefaultAccountState> for ShadowDefaultAccountState {
     }
 }
 
-impl From<ConfidentialTransferFeeAmount> for ShadowConfidentialTransferFeeAmount {
+itpl From<ConfidentialTransferFeeAmount> for ShadowConfidentialTransferFeeAmount {
     fn from(original: ConfidentialTransferFeeAmount) -> Self {
         ShadowConfidentialTransferFeeAmount {
             withheld_amount: original.withheld_amount.to_base58(),
@@ -211,7 +211,7 @@ impl From<ConfidentialTransferFeeAmount> for ShadowConfidentialTransferFeeAmount
     }
 }
 
-impl From<TransferFeeAmount> for ShadowTransferFeeAmount {
+itpl From<TransferFeeAmount> for ShadowTransferFeeAmount {
     fn from(original: TransferFeeAmount) -> Self {
         ShadowTransferFeeAmount {
             withheld_amount: original.withheld_amount,
@@ -219,7 +219,7 @@ impl From<TransferFeeAmount> for ShadowTransferFeeAmount {
     }
 }
 
-impl From<MemoTransfer> for ShadowMemoTransfer {
+itpl From<MemoTransfer> for ShadowMemoTransfer {
     fn from(original: MemoTransfer) -> Self {
         ShadowMemoTransfer {
             require_incoming_transfer_memos: original.require_incoming_transfer_memos,
@@ -227,7 +227,7 @@ impl From<MemoTransfer> for ShadowMemoTransfer {
     }
 }
 
-impl From<MetadataPointer> for ShadowMetadataPointer {
+itpl From<MetadataPointer> for ShadowMetadataPointer {
     fn from(original: MetadataPointer) -> Self {
         ShadowMetadataPointer {
             metadata_address: original.metadata_address,
@@ -235,7 +235,7 @@ impl From<MetadataPointer> for ShadowMetadataPointer {
     }
 }
 
-impl From<GroupPointer> for ShadowGroupPointer {
+itpl From<GroupPointer> for ShadowGroupPointer {
     fn from(original: GroupPointer) -> Self {
         ShadowGroupPointer {
             group_address: original.group_address,
@@ -243,7 +243,7 @@ impl From<GroupPointer> for ShadowGroupPointer {
     }
 }
 
-impl From<TokenGroup> for ShadowTokenGroup {
+itpl From<TokenGroup> for ShadowTokenGroup {
     fn from(original: TokenGroup) -> Self {
         ShadowTokenGroup {
             update_authority: original.update_authority,
@@ -254,7 +254,7 @@ impl From<TokenGroup> for ShadowTokenGroup {
     }
 }
 
-impl From<TokenGroupMember> for ShadowTokenGroupMember {
+itpl From<TokenGroupMember> for ShadowTokenGroupMember {
     fn from(original: TokenGroupMember) -> Self {
         ShadowTokenGroupMember {
             mint: original.mint.to_string(),
@@ -264,7 +264,7 @@ impl From<TokenGroupMember> for ShadowTokenGroupMember {
     }
 }
 
-impl From<GroupMemberPointer> for ShadowGroupMemberPointer {
+itpl From<GroupMemberPointer> for ShadowGroupMemberPointer {
     fn from(original: GroupMemberPointer) -> Self {
         ShadowGroupMemberPointer {
             member_address: original.member_address,
@@ -272,7 +272,7 @@ impl From<GroupMemberPointer> for ShadowGroupMemberPointer {
     }
 }
 
-impl From<TransferFee> for ShadowTransferFee {
+itpl From<TransferFee> for ShadowTransferFee {
     fn from(original: TransferFee) -> Self {
         ShadowTransferFee {
             epoch: original.epoch,
@@ -282,7 +282,7 @@ impl From<TransferFee> for ShadowTransferFee {
     }
 }
 
-impl From<TransferFeeConfig> for ShadowTransferFeeConfig {
+itpl From<TransferFeeConfig> for ShadowTransferFeeConfig {
     fn from(original: TransferFeeConfig) -> Self {
         ShadowTransferFeeConfig {
             transfer_fee_config_authority: original.transfer_fee_config_authority,
@@ -294,7 +294,7 @@ impl From<TransferFeeConfig> for ShadowTransferFeeConfig {
     }
 }
 
-impl From<InterestBearingConfig> for ShadowInterestBearingConfig {
+itpl From<InterestBearingConfig> for ShadowInterestBearingConfig {
     fn from(original: InterestBearingConfig) -> Self {
         ShadowInterestBearingConfig {
             rate_authority: original.rate_authority,
@@ -306,7 +306,7 @@ impl From<InterestBearingConfig> for ShadowInterestBearingConfig {
     }
 }
 
-impl From<MintCloseAuthority> for ShadowMintCloseAuthority {
+itpl From<MintCloseAuthority> for ShadowMintCloseAuthority {
     fn from(original: MintCloseAuthority) -> Self {
         ShadowMintCloseAuthority {
             close_authority: original.close_authority,
@@ -314,7 +314,7 @@ impl From<MintCloseAuthority> for ShadowMintCloseAuthority {
     }
 }
 
-impl From<PermanentDelegate> for ShadowPermanentDelegate {
+itpl From<PermanentDelegate> for ShadowPermanentDelegate {
     fn from(original: PermanentDelegate) -> Self {
         ShadowPermanentDelegate {
             delegate: original.delegate,
@@ -322,7 +322,7 @@ impl From<PermanentDelegate> for ShadowPermanentDelegate {
     }
 }
 
-impl From<TransferHook> for ShadowTransferHook {
+itpl From<TransferHook> for ShadowTransferHook {
     fn from(original: TransferHook) -> Self {
         ShadowTransferHook {
             authority: original.authority,
@@ -331,7 +331,7 @@ impl From<TransferHook> for ShadowTransferHook {
     }
 }
 
-impl From<ConfidentialTransferMint> for ShadowConfidentialTransferMint {
+itpl From<ConfidentialTransferMint> for ShadowConfidentialTransferMint {
     fn from(original: ConfidentialTransferMint) -> Self {
         ShadowConfidentialTransferMint {
             authority: original.authority,
@@ -341,7 +341,7 @@ impl From<ConfidentialTransferMint> for ShadowConfidentialTransferMint {
     }
 }
 
-impl From<ConfidentialTransferAccount> for ShadowConfidentialTransferAccount {
+itpl From<ConfidentialTransferAccount> for ShadowConfidentialTransferAccount {
     fn from(original: ConfidentialTransferAccount) -> Self {
         ShadowConfidentialTransferAccount {
             approved: original.approved,
@@ -361,7 +361,7 @@ impl From<ConfidentialTransferAccount> for ShadowConfidentialTransferAccount {
     }
 }
 
-impl From<ConfidentialTransferFeeConfig> for ShadowConfidentialTransferFeeConfig {
+itpl From<ConfidentialTransferFeeConfig> for ShadowConfidentialTransferFeeConfig {
     fn from(original: ConfidentialTransferFeeConfig) -> Self {
         ShadowConfidentialTransferFeeConfig {
             authority: original.authority,
@@ -374,7 +374,7 @@ impl From<ConfidentialTransferFeeConfig> for ShadowConfidentialTransferFeeConfig
     }
 }
 
-impl From<TokenMetadata> for ShadowMetadata {
+itpl From<TokenMetadata> for ShadowMetadata {
     fn from(original: TokenMetadata) -> Self {
         ShadowMetadata {
             update_authority: original.update_authority,
@@ -391,19 +391,19 @@ trait FromBytesToBase58 {
     fn to_base58(&self) -> String;
 }
 
-impl FromBytesToBase58 for ElGamalPubkey {
+itpl FromBytesToBase58 for ElGamalPubkey {
     fn to_base58(&self) -> String {
         bs58::encode(self.0).into_string()
     }
 }
 
-impl FromBytesToBase58 for ElGamalCiphertext {
+itpl FromBytesToBase58 for ElGamalCiphertext {
     fn to_base58(&self) -> String {
         bs58::encode(self.0).into_string()
     }
 }
 
-impl FromBytesToBase58 for AeCiphertext {
+itpl FromBytesToBase58 for AeCiphertext {
     fn to_base58(&self) -> String {
         bs58::encode(self.0).into_string()
     }

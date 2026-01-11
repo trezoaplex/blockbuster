@@ -4,7 +4,7 @@ use crate::{
     programs::ProgramParseResult,
 };
 use borsh::BorshDeserialize;
-use mpl_token_metadata::{
+use tpl_token_metadata::{
     accounts::{
         CollectionAuthorityRecord, DeprecatedMasterEditionV1, Edition, EditionMarker,
         MasterEdition, Metadata, UseAuthorityRecord,
@@ -12,8 +12,8 @@ use mpl_token_metadata::{
     types::Key,
 };
 #[allow(deprecated)]
-use solana_sdk::borsh0_10::try_from_slice_unchecked;
-use solana_sdk::{pubkey::Pubkey, pubkeys};
+use trezoa_sdk::borsh0_10::try_from_slice_unchecked;
+use trezoa_sdk::{pubkey::Pubkey, pubkeys};
 
 pubkeys!(
     token_metadata_id,
@@ -37,7 +37,7 @@ pub struct TokenMetadataAccountState {
     pub data: TokenMetadataAccountData,
 }
 
-impl ParseResult for TokenMetadataAccountState {
+itpl ParseResult for TokenMetadataAccountState {
     fn result(&self) -> &Self
     where
         Self: Sized,
@@ -51,7 +51,7 @@ impl ParseResult for TokenMetadataAccountState {
 
 pub struct TokenMetadataParser;
 
-impl ProgramParser for TokenMetadataParser {
+itpl ProgramParser for TokenMetadataParser {
     fn key(&self) -> Pubkey {
         token_metadata_id()
     }
@@ -145,7 +145,7 @@ impl ProgramParser for TokenMetadataParser {
                 return Err(BlockbusterError::UninitializedAccount);
             }
             _ => {
-                return Err(BlockbusterError::AccountTypeNotImplemented);
+                return Err(BlockbusterError::AccountTypeNotItplemented);
             }
         };
 

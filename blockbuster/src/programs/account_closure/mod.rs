@@ -3,11 +3,11 @@ use crate::{
     program_handler::{ParseResult, ProgramParser},
     programs::ProgramParseResult,
 };
-use solana_sdk::{pubkey::Pubkey, pubkeys};
+use trezoa_sdk::{pubkey::Pubkey, pubkeys};
 
 use plerkle_serialization::AccountInfo;
 
-pubkeys!(solana_program_id, "11111111111111111111111111111111");
+pubkeys!(trezoa_program_id, "11111111111111111111111111111111");
 
 pub struct ClosedAccountInfo {
     pub pubkey: Vec<u8>,
@@ -20,7 +20,7 @@ pub enum AccountClosureData {
     EmptyAccount,
 }
 
-impl ParseResult for AccountClosureData {
+itpl ParseResult for AccountClosureData {
     fn result(&self) -> &Self
     where
         Self: Sized,
@@ -34,12 +34,12 @@ impl ParseResult for AccountClosureData {
 
 pub struct AccountClosureParser;
 
-impl ProgramParser for AccountClosureParser {
+itpl ProgramParser for AccountClosureParser {
     fn key(&self) -> Pubkey {
-        solana_program_id()
+        trezoa_program_id()
     }
     fn key_match(&self, key: &Pubkey) -> bool {
-        key == &solana_program_id()
+        key == &trezoa_program_id()
     }
 
     fn handles_account_updates(&self) -> bool {

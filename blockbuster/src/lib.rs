@@ -3,5 +3,5 @@ pub mod instruction;
 pub mod program_handler;
 pub mod programs;
 
-pub use mpl_core;
-pub use mpl_token_metadata as token_metadata;
+pub use tpl_core;
+pub use tpl_token_metadata as token_metadata;

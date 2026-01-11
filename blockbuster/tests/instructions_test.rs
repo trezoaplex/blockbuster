@@ -68,7 +68,7 @@ fn helium_nested() {
     let txn = prepare_fixture(fbb, "helium_nested");
     let txn = root_as_transaction_info(txn.finished_data()).expect("Fail deser");
     let mut prog = HashSet::new();
-    let id = mpl_bubblegum::ID;
+    let id = tpl_bubblegum::ID;
     let slot = txn.slot();
     prog.insert(id);
     let (account_keys, message_instructions, meta_inner_instructions) = parse_fb(&txn);
@@ -81,7 +81,7 @@ fn helium_nested() {
 
     let _ix = 0;
 
-    let contains = res.iter().any(|(ib, _inner)| ib.0 == mpl_bubblegum::ID);
+    let contains = res.iter().any(|(ib, _inner)| ib.0 == tpl_bubblegum::ID);
     assert!(contains, "Must containe bgum at hoisted root");
     let subject = BubblegumParser {};
     for (outer_ix, inner_ix) in res.into_iter() {
@@ -150,7 +150,7 @@ fn test_double_mint() {
         &meta_inner_instructions,
     );
     assert_eq!(ix.len(), 2);
-    let contains = ix.iter().filter(|(ib, _inner)| ib.0 == mpl_bubblegum::ID);
+    let contains = ix.iter().filter(|(ib, _inner)| ib.0 == tpl_bubblegum::ID);
     let mut count = 0;
     contains.for_each(|(_pk, cix)| {
         count += 1;
@@ -196,7 +196,7 @@ fn test_double_tree() {
         &message_instructions,
         &meta_inner_instructions,
     );
-    let contains = ix.iter().filter(|(ib, _inner)| ib.0 == mpl_bubblegum::ID);
+    let contains = ix.iter().filter(|(ib, _inner)| ib.0 == tpl_bubblegum::ID);
     let mut count = 0;
     contains.for_each(|(_pk, cix)| {
         if let Some(inner) = &cix {

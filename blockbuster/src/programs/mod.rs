@@ -1,12 +1,12 @@
 use bubblegum::BubblegumInstruction;
-use mpl_core_program::MplCoreAccountState;
+use tpl_core_program::MplCoreAccountState;
 use token_account::TokenProgramAccount;
 use token_extensions::TokenExtensionsProgramAccount;
 use token_inscriptions::TokenInscriptionAccount;
 use token_metadata::TokenMetadataAccountState;
 
 pub mod bubblegum;
-pub mod mpl_core_program;
+pub mod tpl_core_program;
 pub mod token_account;
 pub mod token_extensions;
 pub mod token_inscriptions;
@@ -18,14 +18,14 @@ pub mod token_metadata;
 // CandyMachine(&'a CandyMachineAccountData),
 // CandyMachineCore(&'a CandyMachineCoreAccountData),
 //
-// Candy Machine V3 parsing was removed because Candy Guard (`mpl-candy-guard`) and
-// Candy Machine Core (`mpl-candy-machine-core`) were dependent upon a specific Solana
+// Candy Machine V3 parsing was removed because Candy Guard (`tpl-candy-guard`) and
+// Candy Machine Core (`tpl-candy-machine-core`) were dependent upon a specific Trezoa
 // version (1.16), there was no Candy Machine parsing in DAS (`digital-asset-rpc-infrastructure`),
 // and we wanted to use the Rust clients for Bubblegum and Token Metadata so that going forward we
-// could more easily update blockbuster to new Solana versions.
+// could more easily update blockbuster to new Trezoa versions.
 //
-// Candy Machine V2 (`mpl-candy-machine`) parsing was removed at the same time as V3 because even
-// though it did not depend on the `mpl-candy-machine` crate, it was also not being used by DAS.
+// Candy Machine V2 (`tpl-candy-machine`) parsing was removed at the same time as V3 because even
+// though it did not depend on the `tpl-candy-machine` crate, it was also not being used by DAS.
 pub enum ProgramParseResult<'a> {
     Bubblegum(&'a BubblegumInstruction),
     MplCore(&'a MplCoreAccountState),

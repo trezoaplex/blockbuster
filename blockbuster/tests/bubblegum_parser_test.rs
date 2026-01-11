@@ -5,7 +5,7 @@ use blockbuster::{
 };
 use flatbuffers::FlatBufferBuilder;
 use helpers::*;
-use mpl_bubblegum::{
+use tpl_bubblegum::{
     instructions::{MintV1InstructionArgs, TransferInstructionArgs},
     types::{BubblegumEventType, Creator, LeafSchema, MetadataArgs, TokenProgramVersion, Version},
     LeafSchemaEvent,
@@ -20,8 +20,8 @@ mod helpers;
 #[test]
 fn test_setup() {
     let subject = BubblegumParser {};
-    assert_eq!(subject.key(), mpl_bubblegum::ID);
-    assert!(subject.key_match(&mpl_bubblegum::ID));
+    assert_eq!(subject.key(), tpl_bubblegum::ID);
+    assert!(subject.key_match(&tpl_bubblegum::ID));
 }
 
 #[test]
@@ -39,7 +39,7 @@ fn test_mint() {
     let metadata = MetadataArgs {
         name: "test".to_string(),
         symbol: "test".to_string(),
-        uri: "www.solana.pos".to_owned(),
+        uri: "www.trezoa.pos".to_owned(),
         seller_fee_basis_points: 0,
         primary_sale_happened: false,
         is_mutable: false,
@@ -58,7 +58,7 @@ fn test_mint() {
     // We are only using this to get the instruction data, so the accounts don't actually matter
     // here.
     let mut accounts_iter = accounts.iter();
-    let ix = mpl_bubblegum::instructions::MintV1 {
+    let ix = tpl_bubblegum::instructions::MintV1 {
         tree_config: *accounts_iter.next().unwrap(),
         leaf_owner: *accounts_iter.next().unwrap(),
         leaf_delegate: *accounts_iter.next().unwrap(),
@@ -117,7 +117,7 @@ fn test_mint() {
 
     if let ProgramParseResult::Bubblegum(b) = result.unwrap().result_type() {
         let matched = match b.instruction {
-            mpl_bubblegum::InstructionName::MintV1 => Ok(()),
+            tpl_bubblegum::InstructionName::MintV1 => Ok(()),
             _ => Err(()),
         };
         assert!(matched.is_ok());
@@ -144,7 +144,7 @@ fn test_basic_success_parsing() {
     // We are only using this to get the instruction data, so the accounts don't actually matter
     // here.
     let mut accounts_iter = accounts.iter();
-    let ix = mpl_bubblegum::instructions::Transfer {
+    let ix = tpl_bubblegum::instructions::Transfer {
         tree_config: *accounts_iter.next().unwrap(),
         leaf_owner: (*accounts_iter.next().unwrap(), true),
         leaf_delegate: (*accounts_iter.next().unwrap(), false),
@@ -210,7 +210,7 @@ fn test_basic_success_parsing() {
     if let ProgramParseResult::Bubblegum(b) = result.unwrap().result_type() {
         assert!(b.payload.is_none());
         let matched = match b.instruction {
-            mpl_bubblegum::InstructionName::Transfer => Ok(()),
+            tpl_bubblegum::InstructionName::Transfer => Ok(()),
             _ => Err(()),
         };
         assert!(matched.is_ok());

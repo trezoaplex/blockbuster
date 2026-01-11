@@ -6,18 +6,18 @@ use crate::{
 };
 use borsh::de::BorshDeserialize;
 use log::warn;
-use mpl_bubblegum::{
+use tpl_bubblegum::{
     get_instruction_type,
     instructions::{
         UnverifyCreatorInstructionArgs, UpdateMetadataInstructionArgs, VerifyCreatorInstructionArgs,
     },
     types::{BubblegumEventType, MetadataArgs, UpdateArgs},
 };
-pub use mpl_bubblegum::{
+pub use tpl_bubblegum::{
     types::{LeafSchema, UseMethod},
     InstructionName, LeafSchemaEvent, ID,
 };
-use solana_sdk::pubkey::Pubkey;
+use trezoa_sdk::pubkey::Pubkey;
 
 #[derive(Eq, PartialEq)]
 pub enum Payload {
@@ -56,7 +56,7 @@ pub struct BubblegumInstruction {
     pub payload: Option<Payload>,
 }
 
-impl BubblegumInstruction {
+itpl BubblegumInstruction {
     pub fn new(ix: InstructionName) -> Self {
         BubblegumInstruction {
             instruction: ix,
@@ -67,7 +67,7 @@ impl BubblegumInstruction {
     }
 }
 
-impl ParseResult for BubblegumInstruction {
+itpl ParseResult for BubblegumInstruction {
     fn result_type(&self) -> ProgramParseResult {
         ProgramParseResult::Bubblegum(self)
     }
@@ -81,7 +81,7 @@ impl ParseResult for BubblegumInstruction {
 
 pub struct BubblegumParser;
 
-impl ProgramParser for BubblegumParser {
+itpl ProgramParser for BubblegumParser {
     fn key(&self) -> Pubkey {
         ID
     }
@@ -148,18 +148,18 @@ impl ProgramParser for BubblegumParser {
                             );
                         }
                     }
-                } else if pid == &mpl_noop::id() && !cix.data.is_empty() {
-                    use mpl_account_compression::events::{
+                } else if pid == &tpl_noop::id() && !cix.data.is_empty() {
+                    use tpl_account_compression::events::{
                         AccountCompressionEvent::{self, ApplicationData, ChangeLog},
                         ApplicationDataEvent, ChangeLogEvent,
                     };
 
                     match AccountCompressionEvent::try_from_slice(&cix.data) {
                         Ok(result) => match result {
-                            ChangeLog(mpl_changelog_event) => {
-                                let ChangeLogEvent::V1(mpl_changelog_event) = mpl_changelog_event;
+                            ChangeLog(tpl_changelog_event) => {
+                                let ChangeLogEvent::V1(tpl_changelog_event) = tpl_changelog_event;
                                 let spl_change_log_event =
-                                    convert_mpl_to_spl_change_log_event(mpl_changelog_event);
+                                    convert_tpl_to_spl_change_log_event(tpl_changelog_event);
                                 b_inst.tree_update = Some(spl_change_log_event);
                             }
                             ApplicationData(app_data) => {
@@ -171,7 +171,7 @@ impl ProgramParser for BubblegumParser {
                         },
                         Err(e) => {
                             warn!(
-                                "Error while deserializing txn {:?} with mpl-noop data: {:?}",
+                                "Error while deserializing txn {:?} with tpl-noop data: {:?}",
                                 txn_id, e
                             );
                         }
@@ -241,14 +241,14 @@ fn get_bubblegum_leaf_schema_event(app_data: Vec<u8>) -> Result<LeafSchemaEvent,
     }
 }
 
-// Convert from mpl-account-compression `ChangeLogEventV1` to
+// Convert from tpl-account-compression `ChangeLogEventV1` to
 // spl-account-compression `ChangeLogEventV1`.
-fn convert_mpl_to_spl_change_log_event(
-    mpl_changelog_event: mpl_account_compression::events::ChangeLogEventV1,
+fn convert_tpl_to_spl_change_log_event(
+    tpl_changelog_event: tpl_account_compression::events::ChangeLogEventV1,
 ) -> spl_account_compression::events::ChangeLogEventV1 {
     spl_account_compression::events::ChangeLogEventV1 {
-        id: mpl_changelog_event.id,
-        path: mpl_changelog_event
+        id: tpl_changelog_event.id,
+        path: tpl_changelog_event
             .path
             .iter()
             .map(|path_node| spl_account_compression::state::PathNode {
@@ -256,13 +256,13 @@ fn convert_mpl_to_spl_change_log_event(
                 index: path_node.index,
             })
             .collect(),
-        seq: mpl_changelog_event.seq,
-        index: mpl_changelog_event.index,
+        seq: tpl_changelog_event.seq,
+        index: tpl_changelog_event.index,
     }
 }
 
 // See Bubblegum documentation for offsets and positions:
-// https://github.com/metaplex-foundation/mpl-bubblegum/blob/main/programs/bubblegum/README.md#-verify_creator-and-unverify_creator
+// https://github.com/metaplex-foundation/tpl-bubblegum/blob/main/programs/bubblegum/README.md#-verify_creator-and-unverify_creator
 fn build_creator_verification_payload(
     keys: &[Pubkey],
     ix_data: &[u8],
@@ -286,7 +286,7 @@ fn build_creator_verification_payload(
 }
 
 // See Bubblegum for offsets and positions:
-// https://github.com/metaplex-foundation/mpl-bubblegum/blob/main/programs/bubblegum/README.md#-verify_collection-unverify_collection-and-set_and_verify_collection
+// https://github.com/metaplex-foundation/tpl-bubblegum/blob/main/programs/bubblegum/README.md#-verify_collection-unverify_collection-and-set_and_verify_collection
 // This uses the account.  The collection is only provided as an argument for `set_and_verify_collection`.
 fn build_collection_verification_payload(
     keys: &[Pubkey],
@@ -299,7 +299,7 @@ fn build_collection_verification_payload(
 }
 
 // See Bubblegum for offsets and positions:
-// https://github.com/metaplex-foundation/mpl-bubblegum/blob/main/programs/bubblegum/README.md
+// https://github.com/metaplex-foundation/tpl-bubblegum/blob/main/programs/bubblegum/README.md
 fn build_mint_v1_payload(
     keys: &[Pubkey],
     ix_data: &[u8],
@@ -328,7 +328,7 @@ fn build_mint_v1_payload(
 }
 
 // See Bubblegum for offsets and positions:
-// https://github.com/metaplex-foundation/mpl-bubblegum/blob/main/programs/bubblegum/README.md
+// https://github.com/metaplex-foundation/tpl-bubblegum/blob/main/programs/bubblegum/README.md
 fn build_update_metadata_payload(
     keys: &[Pubkey],
     ix_data: &[u8],

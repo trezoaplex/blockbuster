@@ -13,7 +13,7 @@ pub enum BlockbusterError {
     MissingBubblegumEventData,
     #[error("Data length is invalid.")]
     InvalidDataLength,
-    #[error("Unknown anchor account discriminator.")]
+    #[error("Unknown trezoa account discriminator.")]
     UnknownAccountDiscriminator,
     #[error("Account type is not valid")]
     InvalidAccountType,
@@ -21,13 +21,13 @@ pub enum BlockbusterError {
     FailedToDeserializeToMasterEdition,
     #[error("Uninitialized account type")]
     UninitializedAccount,
-    #[error("Account Type Not implemented")]
-    AccountTypeNotImplemented,
+    #[error("Account Type Not itplemented")]
+    AccountTypeNotItplemented,
     #[error("Could not deserialize data: {0}")]
     CustomDeserializationError(String),
 }
 
-impl From<std::io::Error> for BlockbusterError {
+itpl From<std::io::Error> for BlockbusterError {
     fn from(err: Error) -> Self {
         BlockbusterError::IOError(err.to_string())
     }

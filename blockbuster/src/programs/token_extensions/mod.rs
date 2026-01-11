@@ -6,8 +6,8 @@ use crate::{
 };
 
 use serde::{Deserialize, Serialize};
-use solana_sdk::{pubkey::Pubkey, pubkeys};
-use spl_token_2022::{
+use trezoa_sdk::{pubkey::Pubkey, pubkeys};
+use tpl_token_2022::{
     extension::{
         confidential_transfer::{ConfidentialTransferAccount, ConfidentialTransferMint},
         confidential_transfer_fee::ConfidentialTransferFeeConfig,
@@ -28,8 +28,8 @@ use spl_token_2022::{
     },
     state::{Account, Mint},
 };
-use spl_token_group_interface::state::{TokenGroup, TokenGroupMember};
-use spl_token_metadata_interface::state::TokenMetadata;
+use tpl_token_group_interface::state::{TokenGroup, TokenGroupMember};
+use tpl_token_metadata_interface::state::TokenMetadata;
 
 use self::extension::{
     ShadowConfidentialTransferAccount, ShadowConfidentialTransferFeeConfig,
@@ -56,13 +56,13 @@ pub struct MintAccountExtensions {
     pub token_group: Option<ShadowTokenGroup>,
     pub group_member_pointer: Option<ShadowGroupMemberPointer>,
     pub token_group_member: Option<ShadowTokenGroupMember>,
-    // TODO : add this when spl-token-2022 is updated
+    // TODO : add this when tpl-token-2022 is updated
     // pub scaled_ui_amount: Option<ShadowScaledUiAmount>,
     pub non_transferable: Option<bool>,
     pub immutable_owner: Option<bool>,
 }
 
-impl MintAccountExtensions {
+itpl MintAccountExtensions {
     pub fn is_some(&self) -> bool {
         self.default_account_state.is_some()
             || self.confidential_transfer_mint.is_some()
@@ -91,7 +91,7 @@ pub struct TokenAccountExtensions {
     pub non_transferable_account: Option<bool>,
 }
 
-impl TokenAccountExtensions {
+itpl TokenAccountExtensions {
     pub fn is_some(&self) -> bool {
         self.confidential_transfer.is_some()
             || self.cpi_guard.is_some()
@@ -125,7 +125,7 @@ pub enum TokenExtensionsProgramAccount {
     EmptyAccount,
 }
 
-impl ParseResult for TokenExtensionsProgramAccount {
+itpl ParseResult for TokenExtensionsProgramAccount {
     fn result(&self) -> &Self
     where
         Self: Sized,
@@ -137,7 +137,7 @@ impl ParseResult for TokenExtensionsProgramAccount {
     }
 }
 
-impl ProgramParser for Token2022AccountParser {
+itpl ProgramParser for Token2022AccountParser {
     fn key(&self) -> Pubkey {
         token_program_id()
     }

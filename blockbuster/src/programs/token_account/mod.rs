@@ -3,8 +3,8 @@ use crate::{
     program_handler::{ParseResult, ProgramParser},
     programs::ProgramParseResult,
 };
-use solana_sdk::{program_pack::Pack, pubkey::Pubkey, pubkeys};
-use spl_token::state::{Account as TokenAccount, Mint};
+use trezoa_sdk::{program_pack::Pack, pubkey::Pubkey, pubkeys};
+use tpl_token::state::{Account as TokenAccount, Mint};
 
 pubkeys!(
     token_program_id,
@@ -18,7 +18,7 @@ pub enum TokenProgramAccount {
     TokenAccount(TokenAccount),
 }
 
-impl ParseResult for TokenProgramAccount {
+itpl ParseResult for TokenProgramAccount {
     fn result(&self) -> &Self
     where
         Self: Sized,
@@ -30,7 +30,7 @@ impl ParseResult for TokenProgramAccount {
     }
 }
 
-impl ProgramParser for TokenAccountParser {
+itpl ProgramParser for TokenAccountParser {
     fn key(&self) -> Pubkey {
         token_program_id()
     }

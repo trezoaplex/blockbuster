@@ -1,5 +1,5 @@
 use serde::{Deserialize, Serialize};
-use solana_sdk::{pubkey::Pubkey, pubkeys};
+use trezoa_sdk::{pubkey::Pubkey, pubkeys};
 
 use crate::{
     error::BlockbusterError,
@@ -27,7 +27,7 @@ pub struct InscriptionData {
     pub validation_hash: Option<String>,
 }
 
-impl InscriptionData {
+itpl InscriptionData {
     pub const BASE_SIZE: usize = 121;
     pub const INSCRIPTION_ACC_DATA_DISC: [u8; 8] = [232, 120, 205, 47, 153, 239, 229, 224];
 
@@ -103,7 +103,7 @@ pub struct TokenInscriptionAccount {
     pub data: InscriptionData,
 }
 
-impl ParseResult for TokenInscriptionAccount {
+itpl ParseResult for TokenInscriptionAccount {
     fn result(&self) -> &Self
     where
         Self: Sized,
@@ -115,7 +115,7 @@ impl ParseResult for TokenInscriptionAccount {
     }
 }
 
-impl ProgramParser for TokenInscriptionParser {
+itpl ProgramParser for TokenInscriptionParser {
     fn key(&self) -> Pubkey {
         inscription_program_id()
     }

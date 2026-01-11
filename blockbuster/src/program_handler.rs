@@ -1,7 +1,7 @@
 use crate::{
     error::BlockbusterError, instruction::InstructionBundle, programs::ProgramParseResult,
 };
-use solana_sdk::pubkey::Pubkey;
+use trezoa_sdk::pubkey::Pubkey;
 
 pub trait ParseResult: Sync + Send {
     fn result_type(&self) -> ProgramParseResult;
@@ -16,19 +16,19 @@ pub trait ParseResult: Sync + Send {
 
 pub struct NotUsed(());
 
-impl NotUsed {
+itpl NotUsed {
     pub fn new() -> Self {
         NotUsed(())
     }
 }
 
-impl Default for NotUsed {
+itpl Default for NotUsed {
     fn default() -> Self {
         Self::new()
     }
 }
 
-impl ParseResult for NotUsed {
+itpl ParseResult for NotUsed {
     fn result_type(&self) -> ProgramParseResult {
         ProgramParseResult::Unknown
     }

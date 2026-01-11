@@ -4,10 +4,10 @@ use crate::{
     programs::ProgramParseResult,
 };
 use borsh::BorshDeserialize;
-use mpl_core::{types::Key, IndexableAsset};
-use solana_sdk::{pubkey::Pubkey, pubkeys};
+use tpl_core::{types::Key, IndexableAsset};
+use trezoa_sdk::{pubkey::Pubkey, pubkeys};
 
-pubkeys!(mpl_core_id, "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d");
+pubkeys!(tpl_core_id, "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d");
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum MplCoreAccountData {
@@ -22,7 +22,7 @@ pub struct MplCoreAccountState {
     pub data: MplCoreAccountData,
 }
 
-impl ParseResult for MplCoreAccountState {
+itpl ParseResult for MplCoreAccountState {
     fn result(&self) -> &Self
     where
         Self: Sized,
@@ -36,12 +36,12 @@ impl ParseResult for MplCoreAccountState {
 
 pub struct MplCoreParser;
 
-impl ProgramParser for MplCoreParser {
+itpl ProgramParser for MplCoreParser {
     fn key(&self) -> Pubkey {
-        mpl_core_id()
+        tpl_core_id()
     }
     fn key_match(&self, key: &Pubkey) -> bool {
-        key == &mpl_core_id()
+        key == &tpl_core_id()
     }
 
     fn handles_account_updates(&self) -> bool {
@@ -63,7 +63,7 @@ impl ProgramParser for MplCoreParser {
             }));
         }
         let key = Key::try_from_slice(&account_data[0..1])?;
-        let mpl_core_account_state = match key {
+        let tpl_core_account_state = match key {
             Key::AssetV1 => {
                 let indexable_asset = IndexableAsset::fetch(key, account_data)?;
                 MplCoreAccountState {
@@ -83,10 +83,10 @@ impl ProgramParser for MplCoreParser {
                 data: MplCoreAccountData::EmptyAccount,
             },
             _ => {
-                return Err(BlockbusterError::AccountTypeNotImplemented);
+                return Err(BlockbusterError::AccountTypeNotItplemented);
             }
         };
 
-        Ok(Box::new(mpl_core_account_state))
+        Ok(Box::new(tpl_core_account_state))
     }
 }

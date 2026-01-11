@@ -262,7 +262,7 @@ fn convert_tpl_to_spl_change_log_event(
 }
 
 // See Bubblegum documentation for offsets and positions:
-// https://github.com/metaplex-foundation/tpl-bubblegum/blob/main/programs/bubblegum/README.md#-verify_creator-and-unverify_creator
+// https://github.com/trezoaplex-foundation/tpl-bubblegum/blob/main/programs/bubblegum/README.md#-verify_creator-and-unverify_creator
 fn build_creator_verification_payload(
     keys: &[Pubkey],
     ix_data: &[u8],
@@ -286,7 +286,7 @@ fn build_creator_verification_payload(
 }
 
 // See Bubblegum for offsets and positions:
-// https://github.com/metaplex-foundation/tpl-bubblegum/blob/main/programs/bubblegum/README.md#-verify_collection-unverify_collection-and-set_and_verify_collection
+// https://github.com/trezoaplex-foundation/tpl-bubblegum/blob/main/programs/bubblegum/README.md#-verify_collection-unverify_collection-and-set_and_verify_collection
 // This uses the account.  The collection is only provided as an argument for `set_and_verify_collection`.
 fn build_collection_verification_payload(
     keys: &[Pubkey],
@@ -299,7 +299,7 @@ fn build_collection_verification_payload(
 }
 
 // See Bubblegum for offsets and positions:
-// https://github.com/metaplex-foundation/tpl-bubblegum/blob/main/programs/bubblegum/README.md
+// https://github.com/trezoaplex-foundation/tpl-bubblegum/blob/main/programs/bubblegum/README.md
 fn build_mint_v1_payload(
     keys: &[Pubkey],
     ix_data: &[u8],
@@ -328,7 +328,7 @@ fn build_mint_v1_payload(
 }
 
 // See Bubblegum for offsets and positions:
-// https://github.com/metaplex-foundation/tpl-bubblegum/blob/main/programs/bubblegum/README.md
+// https://github.com/trezoaplex-foundation/tpl-bubblegum/blob/main/programs/bubblegum/README.md
 fn build_update_metadata_payload(
     keys: &[Pubkey],
     ix_data: &[u8],

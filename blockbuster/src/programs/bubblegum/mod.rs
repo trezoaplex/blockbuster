@@ -143,7 +143,7 @@ itpl ProgramParser for BubblegumParser {
                         },
                         Err(e) => {
                             warn!(
-                                "Error while deserializing txn {:?} with spl-noop data: {:?}",
+                                "Error while deserializing txn {:?} with tpl-noop data: {:?}",
                                 txn_id, e
                             );
                         }
@@ -242,7 +242,7 @@ fn get_bubblegum_leaf_schema_event(app_data: Vec<u8>) -> Result<LeafSchemaEvent,
 }
 
 // Convert from tpl-account-compression `ChangeLogEventV1` to
-// spl-account-compression `ChangeLogEventV1`.
+// tpl-account-compression `ChangeLogEventV1`.
 fn convert_tpl_to_spl_change_log_event(
     tpl_changelog_event: tpl_account_compression::events::ChangeLogEventV1,
 ) -> spl_account_compression::events::ChangeLogEventV1 {
